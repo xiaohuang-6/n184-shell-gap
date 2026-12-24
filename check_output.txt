@@ -1,5 +1,5 @@
 PC-012455 VERIFICATION PASS
-manifest_artifacts_verified: 6/6
+manifest_artifacts_verified: 9/9
 rows_verified: 16384 (156 complete groups x 105 + 4 remainder rows, 0 schema/param errors)
 neutron_gap_by_N (MeV):
   N=178: mean=0.8153 sd=0.2076 median=0.8392 frac_pos=2315/2340 unbound=0/2340
@@ -22,4 +22,19 @@ orbitals_N186: (l=7,2j=13):2004, (l=5,2j=11):254, (l=1,2j=3):82
 correlations_gap_n184: Z=-0.4386, r0=-0.5288, a=+0.5029, D=-0.1233, so=+0.2925
 sturm_reproduction: max|de|=2.67e-09 max|dgap|=6.18e-10 max|drms2|=2.53e-07 box_shift=1.81e-05 O(h2)_ratio=1.6684
 frozen_potential_identity: |delta2n_sp-2*gap_n|=0.00e+00 (delta2n_sp=2.851784, gap_n=1.425892)
+ame2020_even_z98_118: 77 entries (24 measured, 53 estimated); max_meas_N_S2n=158, max_meas_N_d2n=154
+  AME2020 d2n(Z=98,N=150)=0.785+/-0.010 MeV
+  AME2020 d2n(Z=98,N=152)=0.932+/-0.006 MeV
+  AME2020 d2n(Z=98,N=154)=0.443+/-0.012 MeV
+  AME2020 d2n(Z=100,N=150)=0.570+/-0.019 MeV
+  AME2020 d2n(Z=100,N=152)=1.341+/-0.013 MeV
+  AME2020 d2n(Z=100,N=154)=0.496+/-0.007 MeV
+  AME2020 d2n(Z=102,N=152)=1.248+/-0.023 MeV
+deformed_ws_benchmarks: HO_vs_Sturm(de_n=0.0881,dgap_n=0.0511,de_p=0.0714,dgap_p=0.0072 MeV, H_asym=5.33e-15); shifted_sphere_SO(max|dE|=0.001588 MeV, Mpm_asym=1.18e-06); d2n_alg_err=0.00e+00
+  Z=114_N184: b2=-0.05:gap=0.450/d2n_bcs=0.678 | b2=+0.00:gap=2.116/d2n_bcs=2.689 | b2=+0.05:gap=1.101/d2n_bcs=1.366 | b2=+0.10:gap=0.008/d2n_bcs=0.219
+  Z=120_N184: b2=-0.05:gap=0.200/d2n_bcs=0.386 | b2=+0.00:gap=1.858/d2n_bcs=2.355 | b2=+0.05:gap=0.846/d2n_bcs=0.952 | b2=+0.10:gap=0.239/d2n_bcs=0.246
+  Z=126_N184: b2=-0.05:gap=0.026/d2n_bcs=0.315 | b2=+0.00:gap=1.625/d2n_bcs=2.017 | b2=+0.05:gap=0.615/d2n_bcs=0.578 | b2=+0.10:gap=0.320/d2n_bcs=0.263
+  Z=114_b2=-0.05_N182_vs_N184: gap=(0.802,0.450) d2n_bcs=(1.189,0.678)
+  Z=100_Fm_b2=0.00: gap148=1.988 gap152=0.000 d2n_bcs152=0.097
+  Z=100_Fm_b2=0.25: gap148=0.725 gap152=0.361 d2n_bcs152=0.385
 tamper_tests_rejected: 12/12

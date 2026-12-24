@@ -85,18 +85,40 @@
       "second_order_mesh_ratio": 1.6684
     },
     "deformation_or_pairing_included": false,
+    "revision_1_deformed_bcs_sensitivity_added": true,
+    "revision_1_ame2020_comparison": {
+      "entries": 77,
+      "measured": 24,
+      "estimated": 53,
+      "max_measured_N_S2n": 158,
+      "max_measured_N_d2n": 154,
+      "d2n_Cf_152_MeV": "0.932+/-0.006",
+      "d2n_Fm_152_MeV": "1.341+/-0.013",
+      "d2n_No_152_MeV": "1.248+/-0.023"
+    },
+    "revision_1_deformed_ws_bcs": {
+      "Z114_b2_0_gap_d2n_bcs_MeV": [2.116, 2.689],
+      "Z114_b2_p005_gap_d2n_bcs_MeV": [1.101, 1.366],
+      "Z114_b2_p010_gap_d2n_bcs_MeV": [0.008, 0.219],
+      "Z114_b2_m005_N182_vs_N184_gap_MeV": [0.802, 0.45],
+      "Z114_b2_m005_N182_vs_N184_d2n_bcs_MeV": [1.189, 0.678],
+      "Z100_Fm_b2_0_vs_025_gap152_MeV": [0.0, 0.361],
+      "shifted_sphere_so_max_abs_dE_MeV": 0.001588
+    },
     "self_consistent_binding_energies_claimed": false,
     "continuum_note": "Positive-energy box-continuum states appear at N>=186 (202-217/2340) and at large Z (up to 907/1092 at Z=128)."
   },
   "verification": {
     "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
-    "check_output_sha256": "c442403a9cc79359c54542d6b940fd0aeced16033d82454bba013da34fd05086",
+    "check_output_sha256": "6f71fefac8b610156a30d0bf39555d3bfdddc40a00e45ffba304183f04292583",
     "byte_identical_two_runs": true,
+    "manifest_artifacts_verified": 9,
     "tamper_tests_rejected": 12,
     "tamper_tests_total": 12
   },
   "literature_references": [
     "https://doi.org/10.1103/PhysRevC.60.034304",
+    "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
     "https://doi.org/10.1126/science.1225636",
     "https://doi.org/10.1140/epja/s10050-023-00927-7",
     "https://arxiv.org/abs/2501.04053",

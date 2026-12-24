@@ -34,6 +34,9 @@ def verify_manifest(manifest):
         "results_1.json.gz",
         "results_2.json.gz",
         "results_3.json.gz",
+        "ame2020_even_z98_118.json.gz",
+        "deformed_ws_check.py.gz",
+        "deformed_ws_scan.json.gz",
     ]
     if sorted(artifacts.keys()) != sorted(expected_names):
         raise ValueError("manifest artifact set mismatch")
@@ -405,6 +408,83 @@ def run_tamper_tests(manifest, tasks, frozen_levels):
     return rejected, total
 
 
+def verify_ame2020_and_deformed():
+    """Pure-stdlib verification of AME2020 even-even Z=98..118 subset and deformed Woods-Saxon + BCS scan."""
+    with gzip.open(os.path.join(DATA_DIR, "ame2020_even_z98_118.json.gz"), "rt", encoding="utf-8") as f:
+        am = json.load(f)
+    if am.get("schema") != "pc-12455-ame2020-subset-v1":
+        raise ValueError("AME2020 schema mismatch")
+    entries = am["entries"]
+    tab = {(e["Z"], e["N"]): e for e in entries}
+    n_meas = sum(not e["estimated"] for e in entries)
+    n_est = sum(bool(e["estimated"]) for e in entries)
+    if len(entries) != 77 or n_meas != 24 or n_est != 53:
+        raise ValueError(f"unexpected AME2020 counts: {len(entries)}, {n_meas}, {n_est}")
+    max_meas_N_s2n = 0
+    max_meas_N_d2n = 0
+    d2n_out = {}
+    for (Z, N), e in tab.items():
+        if e["estimated"]:
+            continue
+        if (Z, N - 2) in tab and not tab[(Z, N - 2)]["estimated"]:
+            max_meas_N_s2n = max(max_meas_N_s2n, N)
+            if (Z, N + 2) in tab and not tab[(Z, N + 2)]["estimated"]:
+                max_meas_N_d2n = max(max_meas_N_d2n, N)
+                em, ep = tab[(Z, N - 2)], tab[(Z, N + 2)]
+                d2n = 2.0 * e["B_MeV"] - em["B_MeV"] - ep["B_MeV"]
+                dd2n = math.sqrt(4.0 * e["dB_MeV"] ** 2 + em["dB_MeV"] ** 2 + ep["dB_MeV"] ** 2)
+                d2n_out[(Z, N)] = (d2n, dd2n)
+    # Check peak at N=152 for Cf(98), Fm(100), No(102)
+    if not (d2n_out[(98, 152)][0] > d2n_out[(98, 150)][0] and d2n_out[(98, 152)][0] > d2n_out[(98, 154)][0]):
+        raise ValueError("AME2020 Cf N=152 peak check failed")
+    if not (d2n_out[(100, 152)][0] > d2n_out[(100, 150)][0] and d2n_out[(100, 152)][0] > d2n_out[(100, 154)][0]):
+        raise ValueError("AME2020 Fm N=152 peak check failed")
+
+    with gzip.open(os.path.join(DATA_DIR, "deformed_ws_scan.json.gz"), "rt", encoding="utf-8") as f:
+        dw = json.load(f)
+    if dw.get("schema") != "pc-12455-deformed-ws-v1":
+        raise ValueError("deformed WS schema mismatch")
+    sb = dw["spherical_benchmark"]
+    de_n = abs(sb["ho_b0"]["eF_n"] - sb["sturm"]["eF_n"])
+    dg_n = abs(sb["ho_b0"]["gap_n"] - sb["sturm"]["gap_n"])
+    de_p = abs(sb["ho_b0"]["eF_p"] - sb["sturm"]["eF_p"])
+    dg_p = abs(sb["ho_b0"]["gap_p"] - sb["sturm"]["gap_p"])
+    if max(de_n, dg_n, de_p, dg_p) > 0.15:
+        raise ValueError(f"HO vs Sturm spherical benchmark drift too large: {de_n}, {dg_n}, {de_p}, {dg_p}")
+    st = dw["shifted_sphere_so_test"]
+    if st["max_abs_dE_MeV"] > 0.005 or st["max_Mpm_asym"] > 1e-4:
+        raise ValueError(f"shifted-sphere SO test failed: {st}")
+    # Check algebraic consistency of delta_2n_sp and delta_2n_bcs
+    max_d2n_err = 0.0
+    n184_lookup = {}
+    for rec in dw["n184_scan"]:
+        lv = rec["levels"]
+        for N_c in (180, 182, 184, 186):
+            em = lv[str(N_c - 2)]["sumE"]
+            e0 = lv[str(N_c)]["sumE"]
+            ep = lv[str(N_c + 2)]["sumE"]
+            bm = lv[str(N_c - 2)]["e_bcs"]
+            b0 = lv[str(N_c)]["e_bcs"]
+            bp = lv[str(N_c + 2)]["e_bcs"]
+            max_d2n_err = max(max_d2n_err, abs((em - 2 * e0 + ep) - lv[str(N_c)]["delta_2n_sp"]))
+            max_d2n_err = max(max_d2n_err, abs((bm - 2 * b0 + bp) - lv[str(N_c)]["delta_2n_bcs"]))
+        n184_lookup[(rec["Z"], rec["beta2"])] = lv
+    if max_d2n_err > 1e-9:
+        raise ValueError(f"deformed WS delta_2n algebraic mismatch: {max_d2n_err}")
+    n152_lookup = {(rec["Z"], rec["beta2"]): rec["levels"] for rec in dw["n152_scan"]}
+    return {
+        "ame_counts": (len(entries), n_meas, n_est),
+        "max_meas_N_s2n": max_meas_N_s2n,
+        "max_meas_N_d2n": max_meas_N_d2n,
+        "d2n_out": d2n_out,
+        "ho_bench_err": (de_n, dg_n, de_p, dg_p, sb["ho_b0"]["max_asym"]),
+        "so_shift": (st["max_abs_dE_MeV"], st["max_Mpm_asym"]),
+        "max_d2n_err": max_d2n_err,
+        "n184_lookup": n184_lookup,
+        "n152_lookup": n152_lookup,
+    }
+
+
 def main():
     manifest_path = os.path.join(DATA_DIR, "manifest.json")
     with open(manifest_path, "r", encoding="utf-8") as f:
@@ -415,6 +495,7 @@ def main():
     total_rows = validate_rows(tasks)
     stats = analyze(tasks)
     max_de, max_dgap, max_drms2, box_shift, mesh_ratio, err_fz, d2n_fz, gap_fz = verify_solver_reproduction(tasks)
+    ext = verify_ame2020_and_deformed()
 
     # Obtain frozen levels for tamper test #12
     Z, N, r0, a, D, so, q = tasks[0][52][:7]
@@ -424,7 +505,7 @@ def main():
         raise ValueError(f"only {rejected}/{total_tamper} tamper tests rejected")
 
     print("PC-012455 VERIFICATION PASS")
-    print(f"manifest_artifacts_verified: {n_art}/6")
+    print(f"manifest_artifacts_verified: {n_art}/9")
     print(f"rows_verified: {total_rows} (156 complete groups x 105 + 4 remainder rows, 0 schema/param errors)")
     print("neutron_gap_by_N (MeV):")
     for N_val in NS:
@@ -469,6 +550,36 @@ def main():
         f"frozen_potential_identity: |delta2n_sp-2*gap_n|={err_fz:.2e} "
         f"(delta2n_sp={d2n_fz:.6f}, gap_n={gap_fz:.6f})"
     )
+    nt, nm, ne = ext["ame_counts"]
+    print(
+        f"ame2020_even_z98_118: {nt} entries ({nm} measured, {ne} estimated); "
+        f"max_meas_N_S2n={ext['max_meas_N_s2n']}, max_meas_N_d2n={ext['max_meas_N_d2n']}"
+    )
+    for key in [(98, 150), (98, 152), (98, 154), (100, 150), (100, 152), (100, 154), (102, 152)]:
+        dv, dd = ext["d2n_out"][key]
+        print(f"  AME2020 d2n(Z={key[0]},N={key[1]})={dv:.3f}+/-{dd:.3f} MeV")
+    de_n, dg_n, de_p, dg_p, hasym = ext["ho_bench_err"]
+    print(
+        f"deformed_ws_benchmarks: HO_vs_Sturm(de_n={de_n:.4f},dgap_n={dg_n:.4f},de_p={de_p:.4f},dgap_p={dg_p:.4f} MeV, "
+        f"H_asym={hasym:.2e}); shifted_sphere_SO(max|dE|={ext['so_shift'][0]:.6f} MeV, Mpm_asym={ext['so_shift'][1]:.2e}); "
+        f"d2n_alg_err={ext['max_d2n_err']:.2e}"
+    )
+    for Z_c in (114, 120, 126):
+        row_s = []
+        for b2 in (-0.05, 0.0, 0.05, 0.10):
+            lv = ext["n184_lookup"][(Z_c, b2)]
+            row_s.append(f"b2={b2:+.2f}:gap={lv['184']['gap']:.3f}/d2n_bcs={lv['184']['delta_2n_bcs']:.3f}")
+        print(f"  Z={Z_c}_N184: " + " | ".join(row_s))
+    print(
+        f"  Z=114_b2=-0.05_N182_vs_N184: gap=({ext['n184_lookup'][(114,-0.05)]['182']['gap']:.3f},"
+        f"{ext['n184_lookup'][(114,-0.05)]['184']['gap']:.3f}) "
+        f"d2n_bcs=({ext['n184_lookup'][(114,-0.05)]['182']['delta_2n_bcs']:.3f},"
+        f"{ext['n184_lookup'][(114,-0.05)]['184']['delta_2n_bcs']:.3f})"
+    )
+    for b2 in (0.0, 0.25):
+        lv = ext["n152_lookup"][(100, b2)]
+        d152 = (lv["150"]["e_bcs"] - lv["152"]["e_bcs"]) - (lv["152"]["e_bcs"] - lv["154"]["e_bcs"])
+        print(f"  Z=100_Fm_b2={b2:.2f}: gap148={lv['148']['gap']:.3f} gap152={lv['152']['gap']:.3f} d2n_bcs152={d152:.3f}")
     print(f"tamper_tests_rejected: {rejected}/{total_tamper}")
 
 

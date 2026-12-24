@@ -162,19 +162,60 @@ Holding the task-0, group-0 parameters fixed at $(Z = 114, N = 184)$, controlled
 
 ---
 
-## 5. Open Limitations (What Remains Unproved)
+## 5. Comparison with Bender et al. (1999), Official AME2020 Masses, and Deformed Woods–Saxon + BCS Check
 
-1. **Deformation and dynamical shape fluctuations:** Spherical symmetry is enforced throughout; recent five-dimensional collective Hamiltonian (5DCH) calculations on top of triaxial relativistic Hartree–Bogoliubov potentials show that quantum shape fluctuations can smooth and shift binding-energy shell signatures from $N = 184$ toward $N = 182$ [Yang et al. 2026].
-2. **Self-consistency and pairing:** Independent-particle Woods–Saxon potentials omit self-consistent rearrangement, effective-mass effects, density-dependent spin-orbit/tensor couplings, and superfluid pairing correlations. Consequently, `sumE` is not a total binding energy and cannot be directly compared with experimental $S_{2n}$ or $\delta_{2n}$ mass differences.
-3. **Experimental gap:** Direct mass measurements and decay spectroscopy have not yet reached the $N = 184$ superheavy region around $Z = 114$–$126$ [Minaya Ramirez et al. 2012; Ackermann 2025].
+### 5.1 Quantitative Relation to Bender et al. (1999) (`Phys. Rev. C 60, 034304`, `nucl-th/9906030`)
+
+Direct verification of Bender et al. (1999) (`shshells_pp.tex`, Tables I–III and Sec. on $^{298}_{184}114$ and $^{310}_{184}126$) confirms:
+- All 11 self-consistent mean-field forces studied (`SkP`, `SkM*`, `SLy6`, `SLy7`, `SkI1`, `SkI3`, `SkI4`, `NL3`, `NL-Z`, `NL-Z2`, `NL-VT1`) display a gap in the spherical single-neutron spectrum at $N = 184$; **however**, the relativistic mean-field (RMF) gaps are smaller than the Skyrme gaps and decrease with increasing effective mass $m^*/m$, such that in **NL3** ($m^*/m = 0.595$ at $k=0$, $0.659$ at $k_F$, the largest $m^*/m$ among the four RMF forces) *"the major shell closure at $N = 184$ has vanished."*
+- Proton closures split across forces: `SkI4` predicts doubly magic $^{298}_{184}114$ (while overestimating $^{208}\mathrm{Pb}$ proton spin-orbit splitting by $80\%$), `SkM*` and `SkP` predict $^{310}_{184}126$, and `SkI3` and most RMF forces predict $^{292}_{172}120$.
+- **What our 156-draw spherical Woods–Saxon ensemble adds beyond Bender et al. (1999):** (i) systematic mapping over continuous geometric/spin-orbit parameter uncertainty $(r_0, a, D, V_{so})$ (`2,340` chains/closure) instead of 11 discrete fits, isolating the exact $s_{1/2}$–$d_{3/2}$ crossing below $N = 184$ and the monotonic weakening of $\langle\Delta_n(Z,184)\rangle$ at every even step $Z = 100 \to 128$; (ii) the exact frozen-potential identity $\delta_{2n}^{\mathrm{sp}} = 2\Delta_n$ and its $A$-dependence rearrangement offset ($-0.1706 \pm 0.0220\text{ MeV}$); (iii) explicit accounting of positive-energy box-continuum contamination ($0/2340$ at $N = 184$ vs $202\text{--}217/2340$ at $N \ge 186$ and up to $907/1092$ protons at $Z = 128$); and (iv) exact $O(h^2)$ mesh and box-size convergence verification. It does **not** include self-consistent density-functional rearrangement or effective-mass variation.
+
+### 5.2 Comparison with Official AME2020 Experimental Masses (`data/ame2020_even_z98_118.json.gz`)
+
+From the official IAEA/AMDC AME2020 mass table (`mass_1.mas20.txt`, Wang et al. 2021, *Chin. Phys. C* **45**, 030003), we extract all `77` even-even nuclides in $Z \in [98, 118]$ (`24` purely measured, `53` extrapolated `#` values). Separating purely measured masses from `#` extrapolations shows:
+- The highest purely measured even-even $S_{2n}$ lies at $N = 158$ ($^{266}\mathrm{Hs}$, $Z = 108$, $S_{2n} = 14.566 \pm 0.040\text{ MeV}$), and the highest purely measured $\delta_{2n}$ lies at $N = 154$ ($^{252}\mathrm{Cf}$, $^{254}\mathrm{Fm}$), **26–30 neutrons below $N = 184$**. (For $Z = 110$, only $^{270}\mathrm{Ds}$ at $N = 160$ is measured without $N = 158$ or $162$; for $Z \ge 112$, all even-even entries in AME2020 are `#`-extrapolated.)
+- Measured $\delta_{2n}$ peaks cleanly at the **deformed** neutron shell closure $N = 152$:
+
+| Chain | $N = 150$ $\delta_{2n}$ (MeV) | **$N = 152$ $\delta_{2n}$ (MeV)** | $N = 154$ $\delta_{2n}$ (MeV) |
+|:---|---:|---:|---:|
+| $\mathrm{Cf}$ ($Z = 98$) | $0.785 \pm 0.010$ | **$0.932 \pm 0.006$** | $0.443 \pm 0.012$ |
+| $\mathrm{Fm}$ ($Z = 100$) | $0.570 \pm 0.019$ | **$1.341 \pm 0.013$** | $0.496 \pm 0.007$ |
+| $\mathrm{No}$ ($Z = 102$) | — | **$1.248 \pm 0.023$** | — |
+
+The empirical deformed $N = 152$ indicator ($0.93\text{--}1.34\text{ MeV}$) is substantially smaller than the bare spherical independent-particle proxy $\langle\delta_{2n}^{\mathrm{sp}}(Z, 184)\rangle$ ($4.81\text{ MeV}$ at $Z=100$, $4.02\text{ MeV}$ at $Z=114$, $3.59\text{ MeV}$ at $Z=120$, $3.17\text{ MeV}$ at $Z=126$), underscoring why pairing and quadrupole deformation must be evaluated explicitly.
+
+### 5.3 Axially Deformed Woods–Saxon + BCS Pairing Sensitivity Check (`data/deformed_ws_scan.json.gz`)
+
+Using a verified axially deformed Woods–Saxon solver (`data/deformed_ws_check.py.gz`) in the spherical harmonic-oscillator basis ($N_{\mathrm{sh}} = 14$, volume-conserving surface $R(\theta) = c(\beta_2) R_0 [1 + \beta_2 Y_{20}(\theta)]$, exact Hermitian deformed spin-orbit operator $V_{so}\,\mathbf{s}\cdot(\nabla w \times \mathbf{p})$) plus schematic constant-$G$ BCS pairing ($G_n = 19/A\text{ MeV}$ in an active window $[e_F - 6, e_F + 6]\text{ MeV}$), evaluated at the ensemble-mean parameters $(r_0, a, D, V_{so}) = (1.25\text{ fm}, 0.655\text{ fm}, 51.0\text{ MeV}, 22.0\text{ MeV}\cdot\text{fm}^2)$:
+- **Verification benchmarks:** At $\beta_2 = 0$ on task-0, group-0 $(Z=114, N=184)$, the HO basis agrees with Sturm-bisection to $\delta e_{F,n} = 0.0881\text{ MeV}$, $\delta\Delta_n = 0.0511\text{ MeV}$, $\delta e_{F,p} = 0.0714\text{ MeV}$, $\delta\Delta_p = 0.0072\text{ MeV}$ (matrix asymmetry $5.33 \times 10^{-15}$). A rigid $z$-shift invariance test ($Z=20, N=20$, $\Delta z = 0.8\text{ fm}$, $N_{\mathrm{sh}}=12$) verifies the $\partial_\theta w$ spin-orbit term to $\max|\Delta E| = 0.001588\text{ MeV}$ (off-diagonal Hermiticity residual $1.18 \times 10^{-6}$). Algebraic consistency of $\delta_{2n}^{\mathrm{sp}}$ and $\delta_{2n}^{\mathrm{BCS}}$ holds to $0.00 \times 10^{0}\text{ MeV}$.
+- **Deformed $N = 152$ test at $\mathrm{Fm}$ ($Z = 100$):** At $\beta_2 = 0$, the untuned central Woods–Saxon gives a spurious spherical gap at $N = 148$ ($1.988\text{ MeV}$) and **zero** gap at $N = 152$ ($\delta_{2n}^{\mathrm{BCS}} = 0.097\text{ MeV}$), failing against AME2020. Turning on prolate deformation $\beta_2 = 0.25$ opens $N = 152$ to $\Delta_n = 0.361\text{ MeV}$ and raises $\delta_{2n}^{\mathrm{BCS}}(152)$ by $4\times$ to $0.385\text{ MeV}$ (still below AME2020's $1.341\text{ MeV}$, reflecting omitted $\beta_4$ hexadecapole deformation, self-consistency, and dedicated parameter fitting).
+- **Collapse and shift of $N = 184$ under quadrupole deformation:**
+
+| $Z$ | $\beta_2 = -0.05$ ($\Delta_n / \delta_{2n}^{\mathrm{BCS}}$) | $\beta_2 = 0.00$ ($\Delta_n / \delta_{2n}^{\mathrm{BCS}}$) | $\beta_2 = +0.05$ ($\Delta_n / \delta_{2n}^{\mathrm{BCS}}$) | $\beta_2 = +0.10$ ($\Delta_n / \delta_{2n}^{\mathrm{BCS}}$) |
+|---:|---:|---:|---:|---:|
+| 114 | 0.450 / 0.678 | **2.116 / 2.689** | 1.101 / 1.366 | 0.008 / 0.219 |
+| 120 | 0.200 / 0.386 | **1.858 / 2.355** | 0.846 / 0.952 | 0.239 / 0.246 |
+| 126 | 0.026 / 0.315 | **1.625 / 2.017** | 0.615 / 0.578 | 0.320 / 0.263 |
+
+All entries are in MeV. Even at $\beta_2 = 0$, schematic BCS pairing reduces $\delta_{2n}(114, 184)$ from $4.055\text{ MeV}$ ($\delta_{2n}^{\mathrm{sp}}$) to $2.689\text{ MeV}$ (pairing gap collapses to $\Delta_{\mathrm{BCS}} = 0$ at $N = 184$, $\beta_2 = 0, +0.05$). Most striking, a small oblate deformation $\beta_2 = -0.05$ at $Z = 114$ already **shifts the shell-gap peak from $N = 184$ to $N = 182$** ($\Delta_n(182) = 0.802 > \Delta_n(184) = 0.450\text{ MeV}$; $\delta_{2n}^{\mathrm{BCS}}(182) = 1.189 > \delta_{2n}^{\mathrm{BCS}}(184) = 0.678\text{ MeV}$), and prolate $|\beta_2| \ge 0.10$ washes out the $N = 184$ gap entirely ($\delta_{2n}^{\mathrm{BCS}} \le 0.263\text{ MeV}$).
+
+---
+
+## 6. Open Limitations (What Remains Unproved)
+
+1. **No self-consistent potential-energy surface or triaxial 5DCH dynamics:** While Sec. 5.3 quantifies the sensitivity of $\Delta_n$ and $\delta_{2n}^{\mathrm{BCS}}$ to fixed $\beta_2$, it does not minimize a macroscopic–microscopic or self-consistent HFB total energy over $(\beta_2, \gamma, \beta_4)$ or solve the five-dimensional collective Hamiltonian (5DCH); recent 5DCH calculations show that dynamical shape fluctuations shift binding-energy signatures from $N = 184$ toward $N = 182$ [Yang et al. 2026].
+2. **Schematic pairing and non-self-consistency:** Independent-particle Woods–Saxon potentials omit self-consistent rearrangement, effective-mass effects ($m^*/m$), density-dependent spin-orbit/tensor couplings, and realistic state-dependent pairing.
+3. **Experimental gap:** Direct AME2020 mass measurements terminate at $N = 158$ for $S_{2n}$ ($^{266}\mathrm{Hs}$) and $N = 154$ for $\delta_{2n}$ ($^{252}\mathrm{Cf}, ^{254}\mathrm{Fm}$), leaving a 26–30 neutron experimental gap to $N = 184$ [Minaya Ramirez et al. 2012; Wang et al. 2021; Ackermann 2025].
 4. **Continuum states:** Positive-energy neutron levels at $N \ge 186$ (`8.6%–9.3%`) and proton levels at large $Z$ (up to `83.1%` at $Z = 128$) are box-discretized rather than true resonant/scattering states.
 
 ---
 
-## 6. Verified References
+## 7. Verified References
 
 1. M. Bender, K. Rutz, P.-G. Reinhard, J. A. Maruhn, and W. Greiner, *Shell structure of superheavy nuclei in self-consistent mean-field models*, Phys. Rev. C **60**, 034304 (1999), doi:[10.1103/PhysRevC.60.034304](https://doi.org/10.1103/PhysRevC.60.034304) (arXiv:nucl-th/9906030).
-2. E. Minaya Ramirez et al., *Direct Mapping of Nuclear Shell Effects in the Heaviest Elements*, Science **337**, 1207–1210 (2012), doi:[10.1126/science.1225636](https://doi.org/10.1126/science.1225636).
-3. E. M. Holmbeck, T. M. Sprouse, and M. R. Mumpower, *Nucleosynthesis and observation of the heaviest elements*, Eur. Phys. J. A **59** (2023), doi:[10.1140/epja/s10050-023-00927-7](https://doi.org/10.1140/epja/s10050-023-00927-7).
-4. D. Ackermann, *Decay spectroscopy of heavy and superheavy nuclei*, arXiv:[2501.04053](https://arxiv.org/abs/2501.04053) (2025).
-5. X. Q. Yang, R. Y. Hu, R. N. Mao, J. Xiang, and Z. P. Li, *Systematic study of superheavy nuclei within a microscopic collective Hamiltonian: Impact of quantum shape fluctuations*, arXiv:[2603.10361](https://arxiv.org/abs/2603.10361) (2026).
+2. M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and S. Naimi, *The AME 2020 atomic mass evaluation (II). Tables, graphs and references*, Chin. Phys. C **45**, 030003 (2021); IAEA AMDC data table `mass_1.mas20.txt`.
+3. E. Minaya Ramirez et al., *Direct Mapping of Nuclear Shell Effects in the Heaviest Elements*, Science **337**, 1207–1210 (2012), doi:[10.1126/science.1225636](https://doi.org/10.1126/science.1225636).
+4. E. M. Holmbeck, T. M. Sprouse, and M. R. Mumpower, *Nucleosynthesis and observation of the heaviest elements*, Eur. Phys. J. A **59** (2023), doi:[10.1140/epja/s10050-023-00927-7](https://doi.org/10.1140/epja/s10050-023-00927-7).
+5. D. Ackermann, *Decay spectroscopy of heavy and superheavy nuclei*, arXiv:[2501.04053](https://arxiv.org/abs/2501.04053) (2025).
+6. X. Q. Yang, R. Y. Hu, R. N. Mao, J. Xiang, and Z. P. Li, *Systematic study of superheavy nuclei within a microscopic collective Hamiltonian: Impact of quantum shape fluctuations*, arXiv:[2603.10361](https://arxiv.org/abs/2603.10361) (2026).

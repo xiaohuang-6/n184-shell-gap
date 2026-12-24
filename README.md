@@ -5,7 +5,7 @@ Partial, machine-verified contribution to Physics Commons problem **`PC-012455`*
 ## Summary of Verified Results
 
 1. **Audited spherical Woods–Saxon ensemble (`16,384` records, `156` complete groups):**
-   - Verified SHA-256 digests and byte lengths of all 6 compressed source artifacts in `data/manifest.json` (`6/6`), and validated all `16,384` rows across `results_0.json.gz`–`results_3.json.gz` (`0` schema, range, or intra-group parameter-consistency errors).
+   - Verified SHA-256 digests and byte lengths of all 9 compressed source artifacts in `data/manifest.json` (`9/9`), and validated all `16,384` rows across `results_0.json.gz`–`results_3.json.gz` (`0` schema, range, or intra-group parameter-consistency errors).
    - Across `156` complete `(15 Z × 7 N = 105)` groups (`Z = 100..128`, `N = 178..190`), the spherical neutron single-particle gap peaks cleanly at **`N = 184`**: `Δ_n(184) = 2.0811 ± 0.6672 MeV` (median `2.1287 MeV`, strictly positive in `2340/2340 = 100.00%`, all bound `e_{F,n} < 0`), vs `0.8153 MeV` (`N = 178`), `0.0514 MeV` (`N = 180`), `0.0648 MeV` (`N = 182`), and `≤ 0.0070 MeV` (`N = 186–190`).
    - `N = 184` is the strict argmax of `Δ_n` in **`2239/2340` (`95.68%`)** of chains; the remaining `101/2340` (`4.32%`) peak at `N = 178`.
 2. **Monotonic weakening with $Z$ and orbital mechanism:**
@@ -14,8 +14,12 @@ Partial, machine-verified contribution to Physics Commons problem **`PC-012455`*
 3. **Frozen-potential identity & independent Sturm-bisection verification:**
    - Proved and numerically verified `δ_{2n}^{sp}(Z, N) = 2 Δ_n(Z, N)` for a fixed single-particle spectrum (`|err| = 0.00e+00`), with smooth $A$-dependence offset `δ_{2n}^{sp}(184) - 2 Δ_n(184) = -0.1706 ± 0.0220 MeV` across all `2,340` chains.
    - Independently reproduced `solve.cpp` in pure Python stdlib on 4 representative `(Z = 114, N = 184)` rows (`max|δe| = 2.67e-09`, `max|δgap| = 6.18e-10`, `max|δ⟨r²⟩| = 2.53e-07`, exact `(l, 2j)` match), confirming box convergence (`1.81e-05 MeV`) and second-order `O(h^2)` mesh convergence (`ratio = 1.6684` vs `5/3 = 1.6667`).
-4. **Explicit scope caveats:**
-   - Spherical symmetry is enforced without deformation, pairing, dynamical shape fluctuations, or self-consistent density-functional rearrangement. Single-particle sums (`sumE`) are **not** total binding energies. Positive-energy (box-continuum) states appear at `N ≥ 186` (`202–217 / 2340`) and at large `Z` (up to `907 / 1092` at `Z = 128`).
+4. **Revision 1 additions — Bender et al. (1999) comparison, official AME2020 masses, and deformed Woods–Saxon + BCS sensitivity (`data/ame2020_even_z98_118.json.gz`, `data/deformed_ws_scan.json.gz`):**
+   - Verified directly against Bender et al. (1999, *Phys. Rev. C* **60**, 034304, `nucl-th/9906030`): all 11 mean-field forces show a spherical single-neutron gap at `N = 184`, though the RMF gaps are smaller and in `NL3` *"the major shell closure at N = 184 has vanished."*
+   - Official AME2020 (`mass_1.mas20.txt`, `77` even-even `Z = 98..118` nuclides: `24` measured, `53` `#`-extrapolated) shows measured `δ_{2n}` peaking at the deformed closure `N = 152` (`Cf: 0.932±0.006`, `Fm: 1.341±0.013`, `No: 1.248±0.023 MeV`) and ending at `N = 158` (`S_{2n}`, `^{266}Hs`) / `N = 154` (`δ_{2n}`), `26–30` neutrons below `N = 184`.
+   - Verified axially deformed Woods–Saxon + exact Hermitian deformed spin-orbit + constant-$G$ BCS ($G_n = 19/A$, `±6 MeV` window; rigid-shift SO test `max|ΔE| = 0.001588 MeV`): at `Fm (Z=100)`, `β_2 = 0` yields zero `N=152` gap (`0.000 MeV`, spurious `N=148` gap `1.988 MeV`), whereas `β_2 = 0.25` opens `N=152` (`0.361 MeV`, `4×` higher `δ_{2n}^{BCS}`); at `Z=114, 120, 126`, `β_2 = 0` gives `δ_{2n}^{BCS}(184) = 2.689, 2.355, 2.017 MeV`, `β_2 = -0.05` at `Z=114` **shifts the peak to `N = 182`** (`gap 0.802 vs 0.450`, `δ_{2n}^{BCS} 1.189 vs 0.678 MeV`), and `β_2 = +0.10` collapses `δ_{2n}^{BCS}(184)` to `≤ 0.263 MeV`.
+5. **Explicit scope caveats:**
+   - The core 16,384-row ensemble enforces spherical symmetry; the Revision-1 deformed Woods–Saxon + BCS scan tests fixed `β_2` sensitivity without self-consistent HFB rearrangement, triaxiality, `β_4`, or 5DCH dynamical shape fluctuations. Single-particle sums (`sumE`) are **not** total binding energies.
 
 ## Reproduction
 
@@ -26,7 +30,7 @@ PYTHONDONTWRITEBYTECODE=1 bash verify.sh
 ```
 
 Verified byte-identical across two consecutive runs with **12/12 fail-closed tamper tests** rejected.
-- `check_output.txt` SHA-256: `c442403a9cc79359c54542d6b940fd0aeced16033d82454bba013da34fd05086`
+- `check_output.txt` SHA-256: `6f71fefac8b610156a30d0bf39555d3bfdddc40a00e45ffba304183f04292583`
 
 ## Repository Contents
 
