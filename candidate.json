@@ -1,0 +1,105 @@
+{
+  "schema": "pc-candidate-v1",
+  "problem_id": "PC-012455",
+  "title": "Spherical neutron shell gap at N = 184 in superheavy isotope chains",
+  "status": "partially_resolved",
+  "contribution_type": "spherical_woods_saxon_ensemble_audit_frozen_potential_identity_and_convergence_check",
+  "arithmetic": "pure_python_stdlib_zero_external_dependencies",
+  "results_audit": {
+    "files": [
+      "results_0.json.gz",
+      "results_1.json.gz",
+      "results_2.json.gz",
+      "results_3.json.gz"
+    ],
+    "rows_verified": 16384,
+    "complete_groups": 156,
+    "remainder_rows": 4,
+    "schema_or_param_errors": 0,
+    "neutron_gap_N184": {
+      "mean_MeV": 2.0811,
+      "sd_MeV": 0.6672,
+      "median_MeV": 2.1287,
+      "positive_fraction": "2340/2340",
+      "unbound_fraction": "0/2340",
+      "argmax_N184_fraction": "2239/2340",
+      "argmax_N178_fraction": "101/2340"
+    },
+    "candidate_proton_closures_at_N184": {
+      "Z100": {
+        "gap_n_mean_MeV": 2.4985,
+        "gap_n_sd_MeV": 0.4944,
+        "delta2n_sp_mean_MeV": 4.811,
+        "delta2n_sp_sd_MeV": 0.9901,
+        "argmax_N184": "156/156",
+        "gap_p_mean_MeV": 0.5808,
+        "gap_p_sd_MeV": 0.2996
+      },
+      "Z114": {
+        "gap_n_mean_MeV": 2.0945,
+        "gap_n_sd_MeV": 0.6196,
+        "delta2n_sp_mean_MeV": 4.0157,
+        "delta2n_sp_sd_MeV": 1.2366,
+        "argmax_N184": "150/156",
+        "gap_p_mean_MeV": 0.8699,
+        "gap_p_sd_MeV": 0.3708
+      },
+      "Z120": {
+        "gap_n_mean_MeV": 1.8756,
+        "gap_n_sd_MeV": 0.6429,
+        "delta2n_sp_mean_MeV": 3.5891,
+        "delta2n_sp_sd_MeV": 1.2806,
+        "argmax_N184": "146/156",
+        "gap_p_mean_MeV": 1.3509,
+        "gap_p_sd_MeV": 0.1662
+      },
+      "Z126": {
+        "gap_n_mean_MeV": 1.6616,
+        "gap_n_sd_MeV": 0.6463,
+        "delta2n_sp_mean_MeV": 3.1737,
+        "delta2n_sp_sd_MeV": 1.286,
+        "argmax_N184": "137/156",
+        "gap_p_mean_MeV": 0.1082,
+        "gap_p_sd_MeV": 0.2343
+      },
+      "Z128": {
+        "gap_n_mean_MeV": 1.5932,
+        "gap_n_sd_MeV": 0.6457,
+        "delta2n_sp_mean_MeV": 3.0414,
+        "delta2n_sp_sd_MeV": 1.2847,
+        "argmax_N184": "135/156",
+        "gap_p_mean_MeV": 0.0,
+        "gap_p_sd_MeV": 0.0
+      }
+    },
+    "frozen_potential_identity": {
+      "exact_error_MeV": 0.0,
+      "ensemble_delta2n_sp_minus_2gap_n_mean_MeV": -0.1706,
+      "ensemble_delta2n_sp_minus_2gap_n_sd_MeV": 0.022
+    },
+    "sturm_reproduction": {
+      "max_abs_de_MeV": 2.67e-09,
+      "max_abs_dgap_MeV": 6.18e-10,
+      "max_abs_drms2_fm2": 2.53e-07,
+      "box_shift_20_to_24_MeV": 1.81e-05,
+      "second_order_mesh_ratio": 1.6684
+    },
+    "deformation_or_pairing_included": false,
+    "self_consistent_binding_energies_claimed": false,
+    "continuum_note": "Positive-energy box-continuum states appear at N>=186 (202-217/2340) and at large Z (up to 907/1092 at Z=128)."
+  },
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
+    "check_output_sha256": "c442403a9cc79359c54542d6b940fd0aeced16033d82454bba013da34fd05086",
+    "byte_identical_two_runs": true,
+    "tamper_tests_rejected": 12,
+    "tamper_tests_total": 12
+  },
+  "literature_references": [
+    "https://doi.org/10.1103/PhysRevC.60.034304",
+    "https://doi.org/10.1126/science.1225636",
+    "https://doi.org/10.1140/epja/s10050-023-00927-7",
+    "https://arxiv.org/abs/2501.04053",
+    "https://arxiv.org/abs/2603.10361"
+  ]
+}

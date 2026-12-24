@@ -1,0 +1,25 @@
+PC-012455 VERIFICATION PASS
+manifest_artifacts_verified: 6/6
+rows_verified: 16384 (156 complete groups x 105 + 4 remainder rows, 0 schema/param errors)
+neutron_gap_by_N (MeV):
+  N=178: mean=0.8153 sd=0.2076 median=0.8392 frac_pos=2315/2340 unbound=0/2340
+  N=180: mean=0.0514 sd=0.0817 median=0.0000 frac_pos=1027/2340 unbound=0/2340
+  N=182: mean=0.0648 sd=0.0813 median=0.0236 frac_pos=1320/2340 unbound=0/2340
+  N=184: mean=2.0811 sd=0.6672 median=2.1287 frac_pos=2340/2340 unbound=0/2340
+  N=186: mean=0.0000 sd=0.0000 median=0.0000 frac_pos=0/2340 unbound=217/2340
+  N=188: mean=0.0018 sd=0.0104 median=0.0000 frac_pos=80/2340 unbound=208/2340
+  N=190: mean=0.0070 sd=0.0487 median=0.0000 frac_pos=68/2340 unbound=202/2340
+argmax_N_gap_n: N=184 2239/2340 (95.68%), N=178 101/2340 (4.32%)
+candidate_proton_closures_at_N184:
+  Z=100: gap_n=2.4985+/-0.4944 delta2n_sp=4.8110+/-0.9901 argmax184=156/156 gap_p=0.5808+/-0.2996 (max=1.1858)
+  Z=114: gap_n=2.0945+/-0.6196 delta2n_sp=4.0157+/-1.2366 argmax184=150/156 gap_p=0.8699+/-0.3708 (max=1.6742)
+  Z=120: gap_n=1.8756+/-0.6429 delta2n_sp=3.5891+/-1.2806 argmax184=146/156 gap_p=1.3509+/-0.1662 (max=1.6869)
+  Z=126: gap_n=1.6616+/-0.6463 delta2n_sp=3.1737+/-1.2860 argmax184=137/156 gap_p=0.1082+/-0.2343 (max=1.4927)
+  Z=128: gap_n=1.5932+/-0.6457 delta2n_sp=3.0414+/-1.2847 argmax184=135/156 gap_p=0.0000+/-0.0000 (max=0.0000)
+delta2n_sp(184)_minus_2gap_n(184): -0.1706+/-0.0220 MeV
+orbitals_N184: (l=0,2j=1):1325, (l=2,2j=3):1009, (l=7,2j=15):6
+orbitals_N186: (l=7,2j=13):2004, (l=5,2j=11):254, (l=1,2j=3):82
+correlations_gap_n184: Z=-0.4386, r0=-0.5288, a=+0.5029, D=-0.1233, so=+0.2925
+sturm_reproduction: max|de|=2.67e-09 max|dgap|=6.18e-10 max|drms2|=2.53e-07 box_shift=1.81e-05 O(h2)_ratio=1.6684
+frozen_potential_identity: |delta2n_sp-2*gap_n|=0.00e+00 (delta2n_sp=2.851784, gap_n=1.425892)
+tamper_tests_rejected: 12/12
